@@ -1,12 +1,5 @@
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, confusion_matrix
-from xgboost import XGBClassifier, plot_importance
+from matplotlib.pyplot import figure, title, xlabel, ylabel, ylim, legend, savefig, tight_layout, show
+from seaborn import set_style, barplot
 
 def plot_bargraph(df):
     labels = {
@@ -24,19 +17,12 @@ def plot_bargraph(df):
         churn_pct = ('churn', lambda x: x.mean() * 100))
     )
 
-    plt.figure(figsize=(8, 8))
-    sns.set_style("whitegrid")
-    bar_graph = sns.barplot(
-        data = data, 
-        x = 'webcap', 
-        y = 'churn_pct', 
-        hue = 'condition', 
-        order = order, 
-        palette = ['#2b5c8f', '#d95f02'], edgecolor='black'
-    )
+    figure(figsize=(10, 8))
+    set_style("whitegrid")
+    bar_graph = barplot(data = data, x = 'webcap', y = 'churn_pct', hue = 'condition', order = order, palette = ['#2b5c8f', '#d95f02'], edgecolor='black')
 
     average = df['churn'].mean() * 100
-    bar_graph.axhline(average, color = '#444444', ls = '--', label = f'Overall Average Churn ({average:.1f}%)')
+    bar_graph.axhline(average, color = '#444444', ls = '-', label = f'Overall Average Churn ({average:.1f}%)')
 
     for container, status in zip(bar_graph.containers, ['New (N)', 'Refurbished (R)']):
         sub = data[data['condition'] == status].set_index('webcap').reindex(order)
@@ -45,21 +31,15 @@ def plot_bargraph(df):
             bar_graph.annotate(
                 f"{r['churn_pct']:.1f}%\n(n={int(r['count']):,})",
                 (bar.get_x() + bar.get_width() / 2, bar.get_height()),
-                xytext = (0, 5), 
-                textcoords="offset points",
-                ha = 'center', 
-                fontsize = 9, 
-                fontweight = 'bold'
+                xytext = (0, 5), textcoords = "offset points", ha = 'center', fontsize = 9, fontweight = 'bold'
             )
 
-    bar_graph.set(
-        title = 'Customer Churn Rate by Handset Web Capability & Condition',
-        xlabel = 'Handset Web Capability (hnd_webcap)',
-        ylabel = 'Churn Rate (%)',
-        ylim = (0, 72)
-    )
-    bar_graph.legend(title = 'Handset Condition (refurb_new)', loc = 'upper right')
+    title('Customer Churn Rate by Handset Web Capability & Condition', fontsize = 15, fontweight = "bold")
+    xlabel('Handset Web Capability (hnd_webcap)', fontsize = 15)
+    ylabel('Churn Rate (%)', fontsize = 15)
+    ylim(0, 72)
+    legend(title = 'Handset Condition (refurb_new)', loc = 'upper right')
 
-    plt.savefig("result/bar_graph.png")
-    plt.tight_layout()
-    plt.show()
+    savefig("result/bar_graph.png")
+    tight_layout()
+    show()
