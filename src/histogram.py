@@ -1,4 +1,4 @@
-from matplotlib.pyplot import figure, title, xlabel, ylabel, axvline, savefig, tight_layout, show, hist, legend
+from matplotlib.pyplot import figure, title, xlabel, ylabel, axvline, savefig, tight_layout, show, legend
 from seaborn import set_theme, histplot
 from matplotlib.patches import Patch
 
@@ -15,15 +15,15 @@ def plot_histogram(df):
         med = df.loc[df['churn'] == churn_val, 'change_mou'].median()
         axvline(med, color = color, ls = '-', lw = 1.5, label = f'{label} Median ({med:.1f})')
 
-    elements = [
-        Patch(facecolor='#1a73e8', alpha=0.45, label='Retained (0)'),
-        Patch(facecolor='#d93025', alpha=0.45, label='Churned (1)')
-    ]
-    legend(handles = elements, title = "Status", loc = "upper right")
-
     title("Percentage change in monthly minutes of use vs previous three month average", fontsize = 15, fontweight = "bold")
     xlabel('Change in Monthly Minutes of Use (change_mou)', fontsize = 11)
     ylabel('Density', fontsize = 11)
+
+    legends = [
+        Patch(facecolor='#1a73e8', alpha = 0.45, label='Retained (0)'),
+        Patch(facecolor='#d93025',alpha = 0.45, label='Churned (1)')
+    ]
+    legend(handles = legends, title = "Status", loc = "upper right")
 
     savefig('result/histogram.png')
     tight_layout()

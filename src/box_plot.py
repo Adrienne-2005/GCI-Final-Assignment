@@ -15,16 +15,16 @@ def plot_boxplot(df):
             bbox = dict(boxstyle = "round, pad=0.3", facecolor = "#222222", edgecolor = "none"),
         )
 
-    legend_elements = [
-        Patch(facecolor='#4c72b0', edgecolor='none', label='Retained (Churn = 0)'),
-        Patch(facecolor='#c44e52', edgecolor='none', label='Churned (Churn = 1)')
-    ]
-    legend(handles=legend_elements, title="Churn Status", loc="upper right")
-
     title("Distribution of Equipment Age (eqpdays) by Churn Status", fontsize = 15, fontweight = "bold")
     xlabel("This plot proves that churn spikes drastically as devices age past 1 year", fontsize = 11)
     ylabel("Equipment Age (eqpdays)")
     grid(axis = "y", linestyle = "-", alpha = 0.5)
+
+    legends = [
+        Patch(facecolor='#4c72b0', label='Retained (Churn = 0)'),
+        Patch(facecolor='#c44e52', label='Churned (Churn = 1)'),
+    ]
+    legend(handles = legends, title = "Status", loc = "upper right")
     
     savefig("result/boxplot.png")
     tight_layout()

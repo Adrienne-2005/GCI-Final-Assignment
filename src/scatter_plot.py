@@ -1,5 +1,6 @@
 from matplotlib.pyplot import figure, title, xlabel, ylabel, savefig, tight_layout, show, xlim, ylim, legend
 from seaborn import scatterplot, regplot
+from matplotlib.patches import Patch
 
 def plot_scatterplot(df):
     subset = df[['mou_Mean', 'totrev', 'churn']].dropna()
@@ -13,9 +14,14 @@ def plot_scatterplot(df):
     title('Monthly Minutes of Use (mou_Mean) vs. Total Revenue (totrev) by Churn Status', fontsize = 15, fontweight = 'bold')
     xlabel('Average Monthly Minutes of Use (mou_Mean)', fontsize = 11)
     ylabel('Total Revenue (totrev)', fontsize = 11)
-    legend(title = 'Churn Status', labels = ['Retained (0)', 'Churned (1)'])
     xlim(0, 3000)
     ylim(0, 10000)
+
+    legends = [
+        Patch(facecolor='#2b5c8f', label='Retained (0)'),
+        Patch(facecolor='#d95f02', label='Churned (1)'),
+    ]
+    legend(handles = legends, title = "Status", loc = "upper right")
 
     savefig('result/scatter_plot.png')
     tight_layout()
