@@ -8,7 +8,7 @@ def plot_boxplot(df):
 
     figure(figsize = (10, 8))
     set_theme(style = "whitegrid")
-    box_plot = boxplot(data = df, x = "churn", y = "eqpdays", hue="churn", palette={0: '#4c72b0', 1: '#c44e52'}, legend=False)
+    box_plot = boxplot(data = df, x = "churn", y = "eqpdays", hue="churn", palette={0: "#4c72b0", 1: "#c44e52"}, legend=False)
     box_plot.set_xticks([0, 1], labels=["Retained (Churn = 0)", "Churned (Churn = 1)"])
 
     for x_center, median in enumerate(data_median):
@@ -22,8 +22,8 @@ def plot_boxplot(df):
     grid(axis = "y", linestyle = "-", alpha = 0.5)
 
     legends = [
-        Patch(facecolor='#4c72b0', label='Retained (Churn = 0)'),
-        Patch(facecolor='#c44e52', label='Churned (Churn = 1)'),
+        Patch(facecolor="#4c72b0", label="Retained (Churn = 0)"),
+        Patch(facecolor="#c44e52", label="Churned (Churn = 1)"),
     ]
     legend(handles = legends, title = "Status", loc = "upper right")
     
