@@ -5,6 +5,7 @@ from matplotlib.patches import Patch
 def plot_scatterplot(df):
     df = df.dropna(subset=["mou_Mean", "totrev", "churn"])
     sampled = df.sample(n = 3000, random_state = 42)
+    print(sampled)
 
     figure(figsize=(10, 8))
     scatterplot(data = sampled, x = "mou_Mean", y = "totrev", hue = "churn", palette = {0: "#2b5c8f", 1: "#d95f02"}, alpha = 0.6,s = 30)

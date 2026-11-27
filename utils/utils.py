@@ -14,8 +14,8 @@ def load_merged_data():
         .to_frame('missing_count')
     )
     missing['missing_percent'] = missing['missing_count'] / len(df) * 100
-    missing_plot = missing[missing['missing_count'] > 0].head(20)
 
+    missing_plot = missing[missing['missing_count'] > 0].head(20)
     figure(figsize=(10, 8))
     barplot(data = missing_plot.reset_index(), x = 'missing_percent', y = 'index', color = '#2b5c8f'
     )

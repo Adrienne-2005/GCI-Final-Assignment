@@ -5,6 +5,7 @@ from seaborn import set_theme, boxplot
 def plot_boxplot(df):
     df = df.dropna(subset = ["churn", "eqpdays"])
     data_median = df.groupby("churn")["eqpdays"].median().loc[[0, 1]]
+    print(data_median)
 
     figure(figsize = (10, 8))
     set_theme(style = "whitegrid")
@@ -17,7 +18,7 @@ def plot_boxplot(df):
         )
 
     title("Distribution of Equipment Age (eqpdays) by Churn Status", fontsize = 15, fontweight = "bold")
-    xlabel("This plot proves that churn spikes drastically as devices age past 1 year", fontsize = 11)
+    xlabel("churned", fontsize = 11)
     ylabel("Equipment Age (eqpdays)")
     grid(axis = "y", linestyle = "-", alpha = 0.5)
 

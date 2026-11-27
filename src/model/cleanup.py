@@ -1,15 +1,4 @@
-import numpy as np
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.impute import SimpleImputer
-from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
-from sklearn.metrics import (
-    accuracy_score, precision_score, recall_score, f1_score,
-    roc_auc_score, confusion_matrix, classification_report, RocCurveDisplay
-)
+from numpy import number, isinf
 
 def cleanup(df):
     customer_ids = df['Customer_ID'].copy()
@@ -21,7 +10,7 @@ def cleanup(df):
     y = df['churn'].astype(int)
     X = df.drop(columns=['churn', 'Customer_ID'])
 
-    assert not np.isinf(X.select_dtypes(include=[np.number])).values.any(), "Infinite values detected in X!"
+    assert not isinf(X.select_dtypes(include=[number])).values.any(), "Infinite values detected in X!"
 
     print(f"Feature matrix X shape: {X.shape}")
     print(f"Target vector y shape:  {y.shape}")

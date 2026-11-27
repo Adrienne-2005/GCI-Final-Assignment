@@ -1,11 +1,11 @@
-import numpy as np
+from numpy import number
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.impute import SimpleImputer
 
 def build_preprocessor(X_train):
-    numeric_features = X_train.select_dtypes(include=[np.number]).columns.tolist()
+    numeric_features = X_train.select_dtypes(include=[number]).columns.tolist()
     categorical_features = X_train.select_dtypes(include=['object', 'category', 'bool']).columns.tolist()
 
     numeric_transformer = Pipeline(steps = [

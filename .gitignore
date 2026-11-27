@@ -1,4 +1,5 @@
 data/Client.csv
 data/Record.csv
 .venv
-notebook
+.vscode
+CombesXyrill.ipynb

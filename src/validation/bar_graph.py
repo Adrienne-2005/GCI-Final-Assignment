@@ -12,6 +12,7 @@ def plot_bargraph(df):
         df.assign(webcap = df["hnd_webcap"].map(labels), 
         condition = df["refurb_new"].map({"N": "New (N)", "R": "Refurbished (R)"})).groupby(["webcap", "condition"], as_index=False).agg(count=("churn", "count"), churn_pct=("churn", lambda x: x.mean() * 100))
     )
+    print(data)
 
     figure(figsize=(10, 8))
     set_style("whitegrid")

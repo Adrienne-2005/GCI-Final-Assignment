@@ -6,6 +6,7 @@ def plot_histogram(df):
     df = df.dropna(subset = ["change_mou", "churn"])
     quantile01, quantile99 = df["change_mou"].quantile([0.01, 0.99])
     plot_df = df[df["change_mou"].between(quantile01, quantile99)].assign(Status = df["churn"].map({0: "Retained (0)", 1: "Churned (1)"}))
+    print(plot_df)
 
     figure(figsize = (10, 8))
     set_theme(style="whitegrid")
