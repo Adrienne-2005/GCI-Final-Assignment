@@ -3,6 +3,7 @@ from seaborn import scatterplot, regplot
 from matplotlib.patches import Patch
 
 def plot_scatterplot(df):
+    df = df.dropna(subset=['mou_Mean', 'totrev', 'churn'])
     subset = df[['mou_Mean', 'totrev', 'churn']].dropna()
     sampled = subset.sample(n = 3000, random_state = 42)
 

@@ -4,6 +4,7 @@ from src.bar_graph import plot_bargraph
 from src.scatter_plot import plot_scatterplot
 
 from utils.utils import load_merged_data
+
 df = load_merged_data()
 
 plot_boxplot(df)

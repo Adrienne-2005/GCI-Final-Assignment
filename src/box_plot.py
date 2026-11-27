@@ -3,12 +3,13 @@ from matplotlib.patches import Patch
 from seaborn import set_theme, boxplot
 
 def plot_boxplot(df):
+    df = df.dropna(subset = ["churn", "eqpdays"])
     data_median = df.groupby("churn")["eqpdays"].median().loc[[0, 1]]
 
     figure(figsize = (10, 8))
     set_theme(style = "whitegrid")
     box_plot = boxplot(data = df, x = "churn", y = "eqpdays", hue="churn", palette={0: '#4c72b0', 1: '#c44e52'}, legend=False)
-    box_plot.set_xticklabels(["Retained (Churn = 0)", "Churned (Churn = 1)"])
+    box_plot.set_xticks([0, 1], labels=["Retained (Churn = 0)", "Churned (Churn = 1)"])
 
     for x_center, median in enumerate(data_median):
         box_plot.text(x = x_center, y = median, s = f"Median\n{median:.0f}", ha = "center", va = "center", color = "white", fontweight = "bold",
