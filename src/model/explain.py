@@ -1,4 +1,4 @@
-import pandas as pd
+from pandas import DataFrame
 from matplotlib.pyplot import figure, title, xlabel, ylabel, tight_layout, savefig, close
 from seaborn import barplot
 
@@ -10,7 +10,7 @@ def plot_feature_importance(xgb_model, top_n=10):
     clean_names = [name.replace('num__', '').replace('cat__', '') for name in feature_names]
     importances = classifier.feature_importances_
 
-    importance_df = (pd.DataFrame({'feature': clean_names, 'importance': importances}).sort_values(by = 'importance', ascending = False).head(top_n))
+    importance_df = (DataFrame({'feature': clean_names, 'importance': importances}).sort_values(by = 'importance', ascending = False).head(top_n))
 
     print(f"\nTop {top_n} Churn Predictors:")
     print(importance_df.to_string(index = False))

@@ -1,8 +1,8 @@
 from numpy import round, select
-import pandas as pd
+from pandas import DataFrame
 
 def generate_watchlist(X_test, customer_ids, y_prob, top_n=20):
-    watchlist = pd.DataFrame({
+    watchlist = DataFrame({
         'Customer_ID': customer_ids.loc[X_test.index].values,
         'Churn_Probability': round(y_prob * 100, 2)
     }, index=X_test.index)
