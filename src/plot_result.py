@@ -1,4 +1,4 @@
-def plotss(df):
+def plots(df):
     from .plots.box_plot import plot_boxplot
     from .plots.histogram import plot_histogram
     from .plots.bar_graph import plot_bargraph

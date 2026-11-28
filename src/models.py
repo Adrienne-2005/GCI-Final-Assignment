@@ -17,3 +17,5 @@ def models(df):
     y_prob_xgb, y_pred_xgb = evaluate_model(xgb_model, X_test, y_test, model_name = "XGBoost", threshold = 0.45)
     importance_df = plot_feature_importance(xgb_model, top_n = 10)
     watchlist = generate_watchlist(X_test, customer_ids, y_prob_xgb, top_n = 20)
+    
+    return xgb_model

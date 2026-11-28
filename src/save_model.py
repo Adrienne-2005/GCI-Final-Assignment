@@ -1,5 +1,7 @@
-import joblib
+from joblib import dump, load
 
-def save_artifacts(xgb_model, filename = "result/churn_xgb_pipeline.joblib"):
-    joblib.dump(xgb_model, filename)
+def save_artifacts(xgb_model, filename = "result/data/churn_xgb_pipeline.joblib"):
+    dump(xgb_model, filename)
     print(f"Saved trained model pipeline to {filename}")
+
+    return xgb_model
