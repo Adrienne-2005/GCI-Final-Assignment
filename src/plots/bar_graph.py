@@ -3,7 +3,7 @@ from seaborn import set_style, barplot
 from matplotlib.patches import Patch
 
 def plot_bargraph(df):
-    df.dropna(subset=["hnd_webcap", "refurb_new", "churn"])
+    df = df.dropna(subset = ["hnd_webcap", "refurb_new", "churn"]).copy()
     labels = {"WC": "Web Capable\n(WC)", "WCMB": "Web & Messaging\n(WCMB)",}
     order = list(labels.values())
     average = df["churn"].mean() * 100

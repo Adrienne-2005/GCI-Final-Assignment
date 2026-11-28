@@ -1,48 +1,120 @@
 # GCI FINAL ASSIGNMENT
 
-## Telecom Customer Churn Analysis and Retention Proposal
+## EPAC Customer Churn Analysis and Retention Proposal
 
-## Final Assignment — Telecom
-
-This project analyzes customer data from Company A, an anonymous wireless
-telecommunications operator. The goal is to identify customers who are likely
-to churn and propose a data-driven customer-retention strategy.
+**Student:** Xyrill Adrienne C. Combes
+**Course:** GCI World 2026 Winter  
+**Date:** November 28, 2026  
 
 ---
 
-## 1. Business Problem
+## 1. Project Overview
 
-Company A may be losing customers to competitors, but it does not have a
-system for identifying customers who are most likely to leave.
+**`EPAC` is a Filipino telecoms company** which collects data relating to customers, their usage and billing and devices. Although EPAC has access to much customer data it does not currently have a machine learning solution in place to predict which customers are most likely to leave the company.
 
-This project addresses the following question:
+Exploratory Data Analysis is undertaken within this research alongside the construction of machine learning models which aim to predict customer churn. `Client.csv` and `Record.csv` are analysed to investigate the different factors which contribute to customers leaving, such as those relating to customer details, usage, billing and devices.
 
-> Which customer characteristics and usage patterns are associated with churn,
-> and how can Company A use this information to improve customer retention?
+Data visualisation and statistics are employed to further investigate links between customer related factors and whether individuals `churn`. These results are then utilised to construct classifying models and to determine significant variables when predicting customer churn. Suggestions can also be made as to how EPAC may better retain its customers.
 
----
+The purpose of this project is to identify customers who may be likely to churn and develop a data-driven business proposal to improve customer retention.
 
-## 2. Project Objective
+The analysis includes:
 
-The objectives of this project are to:
-
-- Understand the telecom business context.
-- Explore customer demographics, plans, usage, billing, and equipment.
-- Identify patterns associated with customer churn.
-- Build a machine-learning model to predict churn.
-- Evaluate the model using appropriate metrics.
-- Recommend a practical customer-retention campaign.
+- Telecom market analysis
+- Data preparation
+- Exploratory data analysis
+- Machine-learning modelling
+- Model evaluation
+- Business recommendations
 
 ---
 
-## 3. Dataset
+## 2. Business Problem
 
-The project uses two files:
+Within the other competitive telecoms sector, EPAC Telecom continues to experience both declining revenues and margins as customers churn; that is, leave and sign up with rival businesses. Reactive marketing approaches such as providing price reductions are frequently ineffective in stemming customer churn and result in inefficient, non-targeted marketing campaigns.
 
-- `Client.csv`: customer-level account, demographic, plan, and equipment data.
-- `Record.csv`: customer usage, billing, call-quality, and churn-related data.
+Specifically, this study seeks to address the following core problems:
 
-The two files are joined using:
+**Delayed Identification of At-Risk Subscribers:** There is currently no structured process in place which identifies people’s behavioural indicators such as reduced phone / internet use, complaints about bills and/or poor service, in advance of them leaving.
 
-```text
-Customer_ID
+**Inefficient Allocation of Retention Resources:** Without good understanding of risk profiles, companies may waste money on loyalty rewards for those people who would not have left and also fail to target premium customers who are most likely to leave.
+
+**Lack of Actionable Churn Attribution:** It is important that management understands the reasons for varying levels of customer disengagement so that appropriate retention strategies can be developed for each group.
+
+---
+
+## 3. Project Objective
+
+### **General Objective**
+
+Investigate the EPAC customer database to identify key factors that are leading to customers leaving and formulate a machine learning model that can predict which customers are at risk so that appropriate intervention can be made.
+
+### **Specific Objectives**
+
+**1. Analyze Churn Drivers and Customer Segments:** Investigate how customers engage with and pay for services, alongside their devices and demographics to ascertain which customer types and signals are most highly correlated to customers leaving.
+
+**2. Develop and Evaluate Predictive Churn Models:** Build, train, and compare supervised machine learning classification models (such as Logistic Regression and Gradient Boosted Decision Trees) to accurately predict individual subscriber churn probabilities.
+
+**3. Identify Key Predictive Features:** Explore a model and assess significance of features to identify key variables affecting a business’ churn prediction.
+
+**4. Recommend Targeted Retention Strategies:** Target high risk customer groups with specific marketing based on the key factors affecting churn and designed to encourage re-engagement, for example through suitable plan adjustment, hardware enhancements and early customer service contact.
+
+---
+
+## 4. Dataset
+
+This project uses two datasets:
+
+### `Client.csv`
+
+Contains customer-level information, such as:
+
+- Customer identifier
+- Customer tenure
+- Plan or account information
+- Demographic information
+- Equipment information
+
+### `Record.csv`
+
+Contains customer records related to:
+
+- Usage
+- Billing
+- Call quality
+- Customer churn
+
+The two datasets were joined using:
+
+---
+
+## 5. File Directory and location
+
+GCI-Final-Assignment/
+    │
+    ├── data/
+    │   ├── Client.csv
+    │   └── Record.csv
+    │
+    ├── result/
+    │   ├── data/
+    │   │    └── **The final csv output placed here**
+    │   └── **all of plots will saved here**
+    │
+    ├── src/
+    │   ├── models/
+    │   │     └── **stored model files**
+    │   └── plots/
+    │         └── **stored plot/graph files**
+    ├── utils/
+    │   └── utils.py
+    │
+    └── main.py
+
+---
+
+## 6. References and links
+
+Github repo: https://github.com/Adrienne-2005/GCI-Final-Assignment/tree/main
+
+AI (gemini): https://gemini.google.com/app/f35074f025e3ee3f

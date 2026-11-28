@@ -3,7 +3,7 @@ from matplotlib.patches import Patch
 from seaborn import set_theme, boxplot
 
 def plot_boxplot(df):
-    df = df.dropna(subset = ["churn", "eqpdays"])
+    df.dropna(subset=["eqpdays", "churn"]).copy()
     data_median = df.groupby("churn")["eqpdays"].median().loc[[0, 1]]
     print(data_median)
 
