@@ -9,6 +9,15 @@ def models(df):
 
     X, y, customer_ids = cleanup(df)
     X_train, X_test, y_train, y_test = split_data(X, y)
+    assert len(X) == len(df)
+    assert len(X) == len(y) == len(customer_ids)
+
+    assert len(X_train) + len(X_test) == len(X)
+
+    assert X_train.index.intersection(X_test.index).empty
+
+    assert X_train.index.equals(y_train.index)
+    assert X_test.index.equals(y_test.index)
 
     preprocessor = build_preprocessor(X_train)
     baseline_model, xgb_model = train_models(preprocessor, X_train, y_train)
@@ -18,4 +27,4 @@ def models(df):
     importance_df = plot_feature_importance(xgb_model, top_n = 10)
     watchlist = generate_watchlist(X_test, customer_ids, y_prob_xgb, top_n = 20)
 
-    return xgb_model, X_test.head(1000)
+    return xgb_model, X_test

@@ -21,5 +21,6 @@ def save_artifacts(xgb_model, X_verify, filename="result/data/churn_xgb_pipeline
     print(f"Location: {model_path}")
     print("Model reload verification: PASSED")
     print("Prediction verification: PASSED")
+    print(f"Verified customers: {len(X_verify):,}")
 
     return saved_model

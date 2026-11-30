@@ -5,7 +5,7 @@ def plot_category(df):
     categorical_columns = ["hnd_webcap", "refurb_new", "marital", "area", "creditcd"]
     set_theme(style="whitegrid", context="notebook")
 
-    fig, axes = subplots(3, 2, figsize=(14, 11))
+    fig, axes = subplots(3, 2, figsize=(10, 8))
     axes = axes.flatten()
 
     for i, col in enumerate(categorical_columns):
@@ -22,5 +22,4 @@ def plot_category(df):
         axes[j].set_visible(False)
 
     savefig("result/category.png")
-    tight_layout()
     show()

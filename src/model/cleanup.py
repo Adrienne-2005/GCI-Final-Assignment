@@ -1,6 +1,7 @@
 from numpy import number, isinf
 
 def cleanup(df):
+    df = df.copy()
     df['usage_trend_ratio'] = df['mou_Mean'] / df['avg6mou'].replace(0, float('nan'))
     df['overage_share'] = df['ovrrev_Mean'] / df['rev_Mean'].replace(0, float('nan'))
     df['drop_rate'] = df['drop_blk_Mean'] / df['attempt_Mean'].replace(0, float('nan'))

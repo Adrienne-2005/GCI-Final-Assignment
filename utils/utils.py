@@ -9,7 +9,7 @@ def load_merged_data():
     assert record['Customer_ID'].is_unique
 
     df = pd.merge(client, record, on='Customer_ID', how='inner', validate='one_to_one')
-    assert len(df) == len(client) == len(record), "Unmatched Customer_ID values detected!"
+    assert len(df) == len(client) == len(record)
     
     missing = (
         df.isna()
@@ -21,8 +21,7 @@ def load_merged_data():
 
     missing_plot = missing[missing['missing_count'] > 0].head(20)
     figure(figsize=(10, 8))
-    barplot(data = missing_plot.reset_index(), x = 'missing_percent', y = 'index', color = '#2b5c8f'
-    )
+    barplot(data = missing_plot.reset_index(), x = 'missing_percent', y = 'index', color = '#2b5c8f')
     xlabel('Missing values (%)', fontsize = 12)
     ylabel('Column', fontsize = 12)
     title('Missing Values by Column', fontsize = 15, fontweight = 'bold')
