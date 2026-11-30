@@ -5,8 +5,12 @@ from seaborn import barplot
 def load_merged_data():
     client = pd.read_csv('data/Client.csv')
     record = pd.read_csv('data/Record.csv')
-    df = pd.merge(client, record, on='Customer_ID', how='inner')
+    assert client['Customer_ID'].is_unique
+    assert record['Customer_ID'].is_unique
 
+    df = pd.merge(client, record, on='Customer_ID', how='inner', validate='one_to_one')
+    assert len(df) == len(client) == len(record), "Unmatched Customer_ID values detected!"
+    
     missing = (
         df.isna()
         .sum()

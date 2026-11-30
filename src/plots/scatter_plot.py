@@ -4,7 +4,7 @@ from matplotlib.patches import Patch
 
 def plot_scatterplot(df):
     df = df.dropna(subset=["mou_Mean", "totrev", "churn"]).copy()
-    sampled = df.sample(n = 3000, random_state = 42)
+    sampled = df.sample(n = min(3000, len(df)), random_state = 42)
     print(sampled)
 
     figure(figsize=(10, 8))

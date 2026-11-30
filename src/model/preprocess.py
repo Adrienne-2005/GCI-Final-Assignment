@@ -7,6 +7,7 @@ from sklearn.impute import SimpleImputer
 def build_preprocessor(X_train):
     numeric_features = X_train.select_dtypes(include=[number]).columns.tolist()
     categorical_features = X_train.select_dtypes(include=['object', 'category', 'bool']).columns.tolist()
+    assert len(numeric_features) + len(categorical_features) == X_train.shape[1]
 
     numeric_transformer = Pipeline(steps = [
         ('imputer', SimpleImputer(strategy = 'median')),

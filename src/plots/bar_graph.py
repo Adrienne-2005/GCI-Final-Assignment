@@ -36,8 +36,8 @@ def plot_bargraph(df):
     ylim(0, 72)
 
     legends = [
-        Patch(facecolor="#2b5c8f", label="Retained (Churn = 0)"),
-        Patch(facecolor="#d95f02", label="Churned (Churn = 1)"),
+        Patch(facecolor="#2b5c8f", label="New (N)"),
+        Patch(facecolor="#d95f02", label="Refurbished (R)"),
     ]
     legend(handles = legends, title = "Handset Condition (refurb_new)", loc = "upper right")
 

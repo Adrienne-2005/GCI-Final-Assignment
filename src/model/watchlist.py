@@ -44,7 +44,7 @@ def generate_watchlist(X_test, customer_ids, y_prob, top_n=20):
     watchlist['Recommended_Offer'] = select(conditions, offers, default='Personalized Check-In & Loyalty Perk')
 
     watchlist = watchlist.sort_values(by = 'Churn_Probability', ascending=False).reset_index(drop = True)
-    watchlist.to_csv('result/data/high_risk_watchlist.csv', index=False)
+    watchlist.to_csv('result/data/customer_risk_watchlist.csv', index=False)
 
     print(f"\nRisk Tier Breakdown (Test Set):")
     print(watchlist['Risk_Tier'].value_counts())

@@ -1,16 +1,20 @@
 from numpy import number, isinf
 
 def cleanup(df):
-    customer_ids = df['Customer_ID'].copy()
+    df['usage_trend_ratio'] = df['mou_Mean'] / df['avg6mou'].replace(0, float('nan'))
+    df['overage_share'] = df['ovrrev_Mean'] / df['rev_Mean'].replace(0, float('nan'))
+    df['drop_rate'] = df['drop_blk_Mean'] / df['attempt_Mean'].replace(0, float('nan'))
 
-    df['usage_trend_ratio'] = df['mou_Mean'] / (df['avg6mou'].clip(lower=0) + 1)
-    df['overage_share'] = df['ovrrev_Mean'] / (df['rev_Mean'].clip(lower=0) + 1)
-    df['drop_rate'] = df['drop_blk_Mean'] / (df['attempt_Mean'].clip(lower=0) + 1)
+    assert df['churn'].notna().all(), "Missing target values detected!"
+    assert df['churn'].isin([0, 1]).all(), "Invalid churn values detected!"
+
+    assert 'churn' in df.columns
+    assert 'Customer_ID' in df.columns
 
     y = df['churn'].astype(int)
     X = df.drop(columns=['churn', 'Customer_ID'])
 
-    assert not isinf(X.select_dtypes(include=[number])).values.any(), "Infinite values detected in X!"
+    customer_ids = df['Customer_ID'].copy()
 
     print(f"Feature matrix X shape: {X.shape}")
     print(f"Target vector y shape:  {y.shape}")

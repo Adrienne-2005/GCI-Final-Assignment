@@ -11,7 +11,7 @@ def train_models(preprocessor, X_train, y_train):
     xgb_model = Pipeline(
             steps=[
             ('preprocessor', preprocessor),
-            ('classifier', XGBClassifier(n_estimators = 200, learning_rate = 0.05, max_depth = 5, subsample = 0.8, colsample_bytree = 0.8, random_state = 42, eval_metric = 'logloss'))
+            ('classifier', XGBClassifier(n_estimators = 200, learning_rate = 0.05, max_depth = 5, subsample = 0.8, colsample_bytree = 0.8, random_state = 42, eval_metric = 'logloss', n_jobs = 1))
         ]
     )
 
