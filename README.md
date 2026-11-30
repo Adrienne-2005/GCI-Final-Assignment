@@ -113,8 +113,14 @@ GCI-Final-Assignment/
 
 ---
 
-## 6. References and links
+## 6. References and Transparency links
+EPAC / GCI Final Assignment project notebook and README (dataset, analysis, model results, recommendations).
 
-Github repo: https://github.com/Adrienne-2005/GCI-Final-Assignment/tree/main
-
-AI (gemini): https://gemini.google.com/app/f35074f025e3ee3f
+• Globe Telecom. Preliminary Prospectus / 9M 2025 disclosures. Average monthly mobile churn: 1.9%. https://www.globe.com.ph/
+• Infobip (2023). Revenue Boosting Telco CX Strategies. Customer-experience context. https://www.infobip.com/
+• XGBoost documentation. Gradient boosting framework and classifier reference. https://xgboost.readthedocs.io/
+• Scikit-learn documentation. LogisticRegression, preprocessing, metrics, train/test split. https://scikit-learn.org/
+• AI assistance:
+Gemini AI. Main ideas, plotting and suggestions https://gemini.google.com/app/f35074f025e3ee3f
+ChatGPT. Document revisions and rechecking/fializing data works https://chatgpt.com/share/6b0da292-daa8-83ec-b460-0f23cb8e07e0
+• Github Repository: https://github.com/Adrienne-2005/GCI-Final-Assignment
